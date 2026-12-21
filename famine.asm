@@ -121,7 +121,7 @@ BITS 64
 section .data
     path1        db "/tmp/test", 0
     path2        db "/tmp/test2", 0
-    signature    db "Famine version 1.0 (c)oded by Yuuta", 0
+    signature    db "Famine version 1.0 (c)oded by Yuuta & beddinoa", 0
     sig_len      equ $ - signature - 1
 
 section .bss
@@ -129,6 +129,9 @@ section .bss
     pathbuf      resb 4096
 
 section .text
+
+_inject_file:
+    
 
 _valid_file:
 
