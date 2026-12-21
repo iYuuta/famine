@@ -81,4 +81,10 @@ extern encipher64
 ; src/ft_unlink.asm
 extern ft_unlink
 
+; src/ft_strcmp.asm
+extern ft_strcmp 
+
+; src/ft_strlen.asm
+extern ft_strlen
+
 %endif
