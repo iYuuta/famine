@@ -10,12 +10,20 @@ struc dirent64
 	.d_name:            ; +19
 endstruc
 
+section .bss
+filepath    resb 0x1000
+cwdpath     resb 0x1000
+
 section .text
 
 process_root:
-	;; cwdpath: target dir
-	;; cwdpathsize: tdir size
 	;; r12: cwd fd
+	mov rax, SYS_write
+	mov rdi, 1
+	lea rsi, [rel cwdpath]
+	mov rdx, [rel cwdpathsize]
+	syscall
+	call .print_n
 
 	mov rax, SYS_open
 	lea rdi, [rel cwdpath]
@@ -33,11 +41,10 @@ process_root:
 		pop qword r12
 		mov rax, SYS_getdents64
 		mov rdi, r12
-		;;lea rsi, [rel cwdents]
 		mov rsi, rsp
-		add rsi, 0x100
-		;;
-		mov rdx, 0xf00; 0x1000 - 0x100
+		add rsi, 0x8 ; ret
+
+		mov rdx, 0x1000
 		syscall
 		cmp rax, 0
 		jle .custom_ret
@@ -48,9 +55,8 @@ process_root:
 		.process_ents:
 			;; r14: current ents
 			;; rcx: counter
-			;;lea r14, [rel cwdents]
 			mov r14, rsp
-			add r14, 0xf8 ; 0x100-r12
+			add r14, 0x10 ; r12+ret
 			;;
 			add r14, rcx
 			push qword r13
@@ -98,47 +104,63 @@ process_root:
 		lea rsi, [rel cwdpath]
 		add rsi, [rel cwdpathsize]
 		lea rdi, [r14+dirent64.d_name]
-		movzx rdx, word [r14+dirent64.d_reclen]
-		sub rdx, dirent64.d_name
+		call ft_strlen
+		mov rdx, rax
 		add [rel cwdpathsize], rdx
 		call ft_memcpy
 		lea rax, [rel cwdpath]
 		add rax, [rel cwdpathsize]
 		mov [rax], byte 0x2f; /
 		add [rel cwdpathsize], byte 0x1
-		;;;;;
+
 		push qword r14
-		;;;;;;;
+
 		sub rsp, 0x1000	
-		;;;;;;;;;
-		mov rax, SYS_write
-		mov rdi, 1
-		lea rsi, [rel cwdpath]
-		mov rdx, [rel cwdpathsize]
-		syscall
-		call .print_n
-		;;;;;;;;;
+		call process_root
 		add rsp, 0x1000
-		;;;;;;;
+
 		pop qword r14
-		;;;;;
-		movzx rax, word [r14+dirent64.d_reclen]
-		sub rax, dirent64.d_name
+
+		lea rdi, [r14+dirent64.d_name]
+		call ft_strlen
 		add rax, 0x1
 		lea rsi, [rel cwdpath]
+		add rsi, [rel cwdpathsize]
 		sub rsi, rax
 		mov rdx, rax
 		sub [rel cwdpathsize], rax
 		call ft_memset
-		;;;
+
 		jmp .process_ents_end
 
 	.pre_process_file:
-		;mov rax, SYS_write
-		;mov rdi, 1
-		;lea rsi, [rel filee]
-		;mov rdx, fileesize
-		;syscall
+		lea rsi, [rel filepath]
+		lea rdi, [rel cwdpath]
+		mov rdx, [rel cwdpathsize]
+		mov [rel filepathsize], rdx
+		call ft_memcpy
+		lea rdi, [r14+dirent64.d_name]
+		call ft_strlen
+		add [rel filepathsize], rax
+		lea rsi, [rel filepath]
+		add rsi, [rel cwdpathsize]
+		lea rdi, [r14+dirent64.d_name]
+		mov rdx, rax
+		call ft_memcpy
+
+		mov rax, SYS_write
+		mov rdi, 1
+		lea rsi, [rel filepath]
+		mov rdx, [rel filepathsize]
+		syscall
+		call .print_n
+		
+		;; CALL PROCESS FILES
+
+		lea rsi, [rel filepath]
+		mov rdx, [rel filepathsize]
+		mov qword [rel filepathsize], qword 0x0
+		call ft_memset
 		jmp .process_ents_end
 
 	.print_n:
@@ -151,6 +173,7 @@ process_root:
 
 section .data
 cwdpathsize:    dq 0
+filepathsize:   dq 0
 cdir:           db ".", 0x0
 pdir:           db "..", 0x0
 nl:             db 0xa
@@ -209,10 +232,6 @@ _start:
 		mov rdi, 0
 		syscall
 
-section .bss
-filepath    resb 0x1000
-cwdpath     resb 0x1000
-cwdents     resb 0x1000
 
 section .rodata
 rootdir1:         db "/tmp/test1/", 0x0
@@ -221,4 +240,3 @@ rootdir2:         db "/tmp/test2/", 0x0
 section .data
 original_entry:   dq 0 ; 0(bare), x(whitin)
 key:              dd 0, 0, 0, 0
-
