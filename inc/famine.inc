@@ -4,6 +4,7 @@
 ; ============================================================
 ; SYSCALLS 
 ; ============================================================
+%define SYS_write           1
 %define SYS_open            2
 %define SYS_close           3
 %define SYS_lseek           8
@@ -29,6 +30,15 @@
 %define MAP_SHARED          1            ; changes hit disk
 %define MAP_PRIVATE         2            ; changes stay local (inspection)
 %define MS_SYNC             4
+
+; ============================================================
+; DIRENT TYPES 
+; ============================================================
+%define DT_UNKNOWN          0
+%define DT_DIR              4            ; regular file
+%define DT_REG              8            ; directory
+%define DT_LNK              10           ; symbolic link
+
 
 ; ============================================================
 ; ELF64 important offsets
@@ -86,5 +96,11 @@ extern ft_strcmp
 
 ; src/ft_strlen.asm
 extern ft_strlen
+
+; src/ft_memcpy.asm
+extern ft_memcpy
+
+; src/ft_memset.asm
+extern ft_memset
 
 %endif
