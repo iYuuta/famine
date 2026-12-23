@@ -1,5 +1,8 @@
 bits 64
+
 %include "famine.inc"
+%define RESV_stack   0x400 ; 1024
+
 global _start
 
 struc dirent64
@@ -44,7 +47,7 @@ process_root:
 		mov rsi, rsp
 		add rsi, 0x8 ; ret
 
-		mov rdx, 0x1000
+		mov rdx, RESV_stack
 		syscall
 		cmp rax, 0
 		jle .custom_ret
@@ -115,9 +118,9 @@ process_root:
 
 		push qword r14
 
-		sub rsp, 0x1000	
+		sub rsp, RESV_stack
 		call process_root
-		add rsp, 0x1000
+		add rsp, RESV_stack
 
 		pop qword r14
 
@@ -206,9 +209,9 @@ _start:
 		mov rdx, [rel cwdpathsize]
 		call ft_memcpy
 
-		sub rsp, 0x1000
+		sub rsp, RESV_stack
 		call process_root
-		add rsp, 0x1000
+		add rsp, RESV_stack
 		
 	
 	.exit:
