@@ -94,7 +94,7 @@
 %define PATHBUF_SIZE        4096
 %define PAGE_SIZE           0x1000       ; for (p_vaddr - p_offset) % p_align == 0
 %define PAGE_MASK           0xFFF
-%define RESV_stack   0x400 ; 1024
+%define RESV_stack   512 ; 1024
 %define FILEPATHSIZE_OFF    8
 %define CWDPATHSIZE_OFF     16
 %define FILEPATH_OFF        (16 + 0x1000)

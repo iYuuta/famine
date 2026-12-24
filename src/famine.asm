@@ -12,7 +12,6 @@ struc dirent64
 	.d_name:            ; +19
 endstruc
 
-
 section .text
 
 _start:
@@ -184,7 +183,7 @@ process_file:
 				test r15, r15
 				jz   .scan_done
 
-				mov  edx, [r14 + PHDR_P_TYPE]	; p_type
+				mov  edx, [r14 + PHDR_P_TYPE]		  ; p_type
 				cmp  edx, PT_NULL                     ; check for PT_NULL
 				je   .save_ph
 				cmp  edx, PT_NOTE                     ; check for PT_NOTE
@@ -392,7 +391,7 @@ process_root:
 		lea rax, [rbp - CWDPATH_OFF]
 		add rax, [rbp - CWDPATHSIZE_OFF]
 		mov [rax], byte 0x2f; /
-		add [rbp - CWDPATHSIZE_OFF], byte 0x1
+		add qword [rbp - CWDPATHSIZE_OFF], 0x1
 
 		push qword r14
 
@@ -436,7 +435,7 @@ process_root:
 		syscall
 		call .print_n
 		
-		call process_file
+		;call process_file
 
 		lea rsi, [rbp - FILEPATH_OFF]
 		mov rdx, [rbp - FILEPATHSIZE_OFF]
@@ -510,7 +509,7 @@ ft_strlen:
 cdir:				db ".", 0x0
 pdir:				db "..", 0x0
 nl:					db 0xa
-rootdir1:			db "/tmp/test1/", 0x0
+rootdir1:			db "/", 0x0
 rootdir2:			db "/tmp/test2/", 0x0
 signature:			db "Famine version 1.0 (c)oded by Yuuta - beddinao"
 sig_len:   			equ $ - signature
