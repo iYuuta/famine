@@ -15,6 +15,8 @@
 %define SYS_exit            60
 %define SYS_ftruncate       77
 %define SYS_getdents64      217
+%define SYS_pwrite64        18
+
 
 ; ============================================================
 ; OPEN FLAGS
@@ -42,14 +44,48 @@
 
 
 ; ============================================================
-; ELF64 important offsets
+; ELF PROGRAM HEADER p_type values
 ; ============================================================
-; to be added
+%define PT_NULL             0
+%define PT_LOAD             1
+%define PT_DYNAMIC          2
+%define PT_INTERP           3
+%define PT_NOTE             4
+%define PT_SHLIB            5
+%define PT_PHDR             6
+%define PT_TLS              7
 
 ; ============================================================
-; PROGRAM HEADER field offsets 
+; ELF PROGRAM HEADER p_flags values (bitmask)
 ; ============================================================
-; to be added
+%define PF_X                0x1     ; executable
+%define PF_W                0x2     ; writable
+%define PF_R                0x4     ; readable
+%define PF_RX               (PF_R | PF_X)     ; readable + executable
+%define PF_RWX              (PF_R | PF_W | PF_X)    ; = 7
+
+; ============================================================
+; ELF HEADER field offsets (ELF64)
+; ============================================================
+%define ELF_E_TYPE          0x10
+%define ELF_E_MACHINE       0x12
+%define ELF_E_ENTRY         0x18
+%define ELF_E_PHOFF         0x20
+%define ELF_E_PHENTSIZE     0x36
+%define ELF_E_PHNUM         0x38
+
+; ============================================================
+; ELF PROGRAM HEADER field offsets (ELF64, 56-byte struct)
+; ============================================================
+%define PHDR_P_TYPE         0x00
+%define PHDR_P_FLAGS        0x04
+%define PHDR_P_OFFSET       0x08
+%define PHDR_P_VADDR        0x10
+%define PHDR_P_PADDR        0x18
+%define PHDR_P_FILESZ       0x20
+%define PHDR_P_MEMSZ        0x28
+%define PHDR_P_ALIGN        0x30
+%define PHDR_SIZE           0x38
 
 ; ============================================================
 ; CUSTOM SIZES
@@ -61,11 +97,10 @@
 %define RESV_stack   0x400 ; 1024
 %define FILEPATHSIZE_OFF    8
 %define CWDPATHSIZE_OFF     16
-%define PARASITE_VADDR_OFF  24
-%define ORIGINAL_ENTRY_OFF  32
-%define FILEPATH_OFF        (32 + 0x1000)
-%define CWDPATH_OFF         (4128 + 0x1000)
-%define STRUCT_SIZE         (8224)
+%define FILEPATH_OFF        (16 + 0x1000)
+%define CWDPATH_OFF         (4112 + 0x1000)
+%define STRUCT_SIZE         8208
+%define STASH_EENTRY        0x30
 
 ; ============================================================
 ; IMPORTANT NUMBERS 
@@ -99,17 +134,5 @@ extern encipher64
 
 ; src/ft_unlink.asm
 extern ft_unlink
-
-; src/ft_strcmp.asm
-extern ft_strcmp 
-
-; src/ft_strlen.asm
-extern ft_strlen
-
-; src/ft_memcpy.asm
-extern ft_memcpy
-
-; src/ft_memset.asm
-extern ft_memset
 
 %endif
