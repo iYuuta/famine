@@ -58,6 +58,14 @@
 %define PATHBUF_SIZE        4096
 %define PAGE_SIZE           0x1000       ; for (p_vaddr - p_offset) % p_align == 0
 %define PAGE_MASK           0xFFF
+%define RESV_stack   0x400 ; 1024
+%define FILEPATHSIZE_OFF    8
+%define CWDPATHSIZE_OFF     16
+%define PARASITE_VADDR_OFF  24
+%define ORIGINAL_ENTRY_OFF  32
+%define FILEPATH_OFF        (32 + 0x1000)
+%define CWDPATH_OFF         (4128 + 0x1000)
+%define STRUCT_SIZE         (8224)
 
 ; ============================================================
 ; IMPORTANT NUMBERS 
