@@ -462,6 +462,8 @@ ft_strcmp:
 		inc rcx
 		cmp rcx, rdx
 		jne .loop
+		cmp byte [rsi + rcx], 0
+		jne .err
 		xor eax, eax
 		ret
 	.err:
