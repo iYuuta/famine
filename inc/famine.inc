@@ -123,16 +123,4 @@
 %define PE_MAGIC           "\x50\x45\x00\x00"
 %define MACH_O_MAGIC       "\xfe\xed\xfa\xce"
 
-; ============================================================
-; XTEA 
-; ============================================================
-%define XTEA_ROUNDS        0x40
-%define XTEA_DELTA         0x9e3779b9
-
-; src/xtea_encipher_64.asm
-extern encipher64
-
-; src/ft_unlink.asm
-extern ft_unlink
-
 %endif
