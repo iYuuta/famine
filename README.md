@@ -3,8 +3,10 @@
 
 
 ![N|Solid](https://commons.wikimedia.org/wiki/Special:FilePath/George_Frederic_Watts_(1817-1904)_-_Irish_Famine_-_COMWG_132_-_Watts_Gallery.jpg?width=1200)
-<sub>           The Irish Famine in Ireland 1845–1852, caused by the Phytophthora <b>infestans</b> oomycete.</sub>
+<sub>           The Irish Famine in Ireland 1845–1852, caused by the Phytophthora <b>infestans</b> oomycete, depicted in a painting by by George Frederic Watts.</sub>
 
+
+<sub>README style inspired from [P3enguin](https://github.com/P3enguin/Pestilence).</sub>
 ---
 
 ## About
